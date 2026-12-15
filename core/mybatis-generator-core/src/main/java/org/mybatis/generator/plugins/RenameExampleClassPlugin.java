@@ -19,7 +19,7 @@ import static org.mybatis.generator.internal.util.StringUtility.stringHasValue;
 import static org.mybatis.generator.internal.util.messages.Messages.getString;
 
 import java.util.List;
-import java.util.regex.Matcher;
+import java.util.function.UnaryOperator;
 import java.util.regex.Pattern;
 
 import org.jspecify.annotations.Nullable;
@@ -31,12 +31,14 @@ import org.mybatis.generator.api.PluginAdapter;
  * generated example classes. Instead of xxxExample, the classes will be named
  * xxxCriteria.
  *
- * <p>This plugin accepts two properties:
+ * <p>This plugin accepts the following properties:
  *
  * <ul>
  * <li><code>searchString</code> (required) the regular expression of the name
  * search.</li>
  * <li><code>replaceString</code> (required) the replacement String.</li>
+ * <li><code>renameMethods</code> (optional) apply the same regular expression to
+ * example-based mapper method names. Defaults to false.</li>
  * </ul>
  *
  * <p>For example, to change the name of the generated Example classes from
@@ -54,6 +56,7 @@ import org.mybatis.generator.api.PluginAdapter;
 public class RenameExampleClassPlugin extends PluginAdapter {
     private @Nullable String replaceString;
     private @Nullable Pattern pattern;
+    private boolean renameMethods;
 
     @Override
     public boolean validate(List<String> warnings) {
@@ -64,6 +67,7 @@ public class RenameExampleClassPlugin extends PluginAdapter {
 
         if (valid) {
             pattern = Pattern.compile(searchString);
+            renameMethods = Boolean.parseBoolean(properties.getProperty("renameMethods")); //$NON-NLS-1$
         } else {
             if (!stringHasValue(searchString)) {
                 warnings.add(getString("ValidationError.18", //$NON-NLS-1$
@@ -81,12 +85,23 @@ public class RenameExampleClassPlugin extends PluginAdapter {
     }
 
     @Override
-    public void initialized(IntrospectedTable introspectedTable) {
-        if (pattern != null) {
-            String oldType = introspectedTable.getExampleType();
-            Matcher matcher = pattern.matcher(oldType);
-            oldType = matcher.replaceAll(replaceString);
-            introspectedTable.setExampleType(oldType);
+    public void initialized(IntrospectedTable table) {
+        var search = pattern;
+        var replacement = replaceString;
+        if (search == null || replacement == null) {
+            return;
+        }
+
+        UnaryOperator<String> rename = name -> search.matcher(name).replaceAll(replacement);
+        table.setExampleType(rename.apply(table.getExampleType()));
+        if (renameMethods) {
+            table.setCountByExampleStatementId(rename.apply(table.getCountByExampleStatementId()));
+            table.setDeleteByExampleStatementId(rename.apply(table.getDeleteByExampleStatementId()));
+            table.setSelectByExampleStatementId(rename.apply(table.getSelectByExampleStatementId()));
+            table.setSelectByExampleWithBLOBsStatementId(rename.apply(table.getSelectByExampleWithBLOBsStatementId()));
+            table.setUpdateByExampleStatementId(rename.apply(table.getUpdateByExampleStatementId()));
+            table.setUpdateByExampleSelectiveStatementId(rename.apply(table.getUpdateByExampleSelectiveStatementId()));
+            table.setUpdateByExampleWithBLOBsStatementId(rename.apply(table.getUpdateByExampleWithBLOBsStatementId()));
         }
     }
 }

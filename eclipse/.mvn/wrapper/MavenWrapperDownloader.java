@@ -40,6 +40,13 @@ public final class MavenWrapperDownloader {
     private static final boolean VERBOSE = Boolean.parseBoolean(System.getenv("MVNW_VERBOSE"));
 
     /**
+     * Instantiates a new maven wrapper downloader.
+     */
+    private MavenWrapperDownloader() {
+        // Do not allow 'public' instantiation.
+    }
+
+    /**
      * Main.
      *
      * @param args the args

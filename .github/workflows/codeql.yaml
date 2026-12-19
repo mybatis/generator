@@ -49,13 +49,13 @@ jobs:
           <toolchains>
             <toolchain>
               <type>jdk</type>
-                <provides>
-                  <version>17</version>
-                  <vendor>temurin</vendor>
-                </provides>
-                <configuration>
-                  <jdkHome>${JAVA_HOME_17_X64}</jdkHome>
-                </configuration>
+              <provides>
+                <version>17</version>
+                <vendor>temurin</vendor>
+              </provides>
+              <configuration>
+                <jdkHome>${JAVA_HOME_17_X64}</jdkHome>
+              </configuration>
             </toolchain>
           </toolchains>
           EOF

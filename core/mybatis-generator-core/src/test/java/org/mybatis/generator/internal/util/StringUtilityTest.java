@@ -17,8 +17,10 @@ package org.mybatis.generator.internal.util;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.util.Locale;
 import java.util.stream.Stream;
 
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -71,5 +73,16 @@ class StringUtilityTest {
                 Arguments.argumentSet("MySQL",
                         JavaBeansUtil.getValidPropertyName("MySQL"), "MY_SQL")
         );
+    }
+
+    @Test
+    void testSnakeCaseWithTurkishDefaultLocale() {
+        Locale defaultLocale = Locale.getDefault();
+        Locale.setDefault(Locale.forLanguageTag("tr-TR"));
+        try {
+            assertThat(StringUtility.convertCamelCaseToSnakeCase("firstName")).isEqualTo("FIRST_NAME");
+        } finally {
+            Locale.setDefault(defaultLocale);
+        }
     }
 }

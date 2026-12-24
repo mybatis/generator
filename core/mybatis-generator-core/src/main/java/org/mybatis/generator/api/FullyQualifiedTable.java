@@ -20,6 +20,7 @@ import static org.mybatis.generator.internal.util.StringUtility.mapStringValueOr
 import static org.mybatis.generator.internal.util.StringUtility.stringHasValue;
 import static org.mybatis.generator.internal.util.StringUtility.stringValueOrElseGet;
 
+import java.util.Locale;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.regex.Matcher;
@@ -209,18 +210,18 @@ public class FullyQualifiedTable {
         if (!ignoreQualifiersAtRuntime && isSubPackagesEnabled) {
             if (stringHasValue(runtimeCatalog)) {
                 sb.append('.');
-                sb.append(runtimeCatalog.toLowerCase());
+                sb.append(runtimeCatalog.toLowerCase(Locale.US));
             } else if (stringHasValue(introspectedCatalog)) {
                 sb.append('.');
-                sb.append(introspectedCatalog.toLowerCase());
+                sb.append(introspectedCatalog.toLowerCase(Locale.US));
             }
 
             if (stringHasValue(runtimeSchema)) {
                 sb.append('.');
-                sb.append(runtimeSchema.toLowerCase());
+                sb.append(runtimeSchema.toLowerCase(Locale.US));
             } else if (stringHasValue(introspectedSchema)) {
                 sb.append('.');
-                sb.append(introspectedSchema.toLowerCase());
+                sb.append(introspectedSchema.toLowerCase(Locale.US));
             }
         }
 

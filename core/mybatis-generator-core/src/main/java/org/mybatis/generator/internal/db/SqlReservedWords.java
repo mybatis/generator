@@ -17,6 +17,7 @@ package org.mybatis.generator.internal.db;
 
 import java.util.Arrays;
 import java.util.HashSet;
+import java.util.Locale;
 import java.util.Set;
 
 /**
@@ -958,7 +959,7 @@ public class SqlReservedWords {
     }
 
     public static boolean containsWord(String word) {
-        return reservedWords.contains(word.toUpperCase());
+        return reservedWords.contains(word.toUpperCase(Locale.US));
     }
 
     /**

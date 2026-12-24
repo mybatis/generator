@@ -17,8 +17,10 @@ package org.mybatis.generator.api;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.util.Locale;
 import java.util.stream.Stream;
 
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -99,5 +101,28 @@ class FullyQualifiedTableTest {
                 .build();
 
         return Arguments.argumentSet("renamingRuleNoUnderscore2", fqt, "MyTable");
+    }
+
+    @Test
+    void testSubPackageWithTurkishDefaultLocale() {
+        Locale defaultLocale = Locale.getDefault();
+        Locale.setDefault(Locale.forLanguageTag("tr-TR"));
+        try {
+            FullyQualifiedTable introspected = new FullyQualifiedTable.Builder()
+                    .withIntrospectedCatalog("INVENTORY")
+                    .withIntrospectedSchema("PUBLIC")
+                    .withIntrospectedTableName("mytable")
+                    .build();
+            assertThat(introspected.getSubPackageForModel(true)).isEqualTo(".inventory.public");
+
+            FullyQualifiedTable runtime = new FullyQualifiedTable.Builder()
+                    .withIntrospectedTableName("mytable")
+                    .withRuntimeCatalog("INVENTORY")
+                    .withRuntimeSchema("PUBLIC")
+                    .build();
+            assertThat(runtime.getSubPackageForModel(true)).isEqualTo(".inventory.public");
+        } finally {
+            Locale.setDefault(defaultLocale);
+        }
     }
 }

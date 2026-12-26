@@ -28,11 +28,13 @@ import org.mybatis.generator.api.Plugin;
 import org.mybatis.generator.config.Context;
 
 /**
- * Disables delete, insert, delete, and update methods in the MyBatisDynamicSQLV2 runtime.
+ * Disables delete, insert, and update methods in the MyBatis3DynamicSQL and MyBatis3Kotlin runtimes.
  *
  * @author Jeff Butler
  */
 public class ReadOnlyPlugin extends CompositePlugin {
+    private static final String ENABLE_READ_ONLY = "enableReadOnly"; //$NON-NLS-1$
+
     private @Nullable Context context;
     private final Properties properties = new Properties();
     private @Nullable CommentGenerator commentGenerator;
@@ -66,9 +68,9 @@ public class ReadOnlyPlugin extends CompositePlugin {
 
     @Override
     public boolean validate(List<String> warnings) {
-        addPlugin(initializePlugin(new DisableDeletePlugin()));
-        addPlugin(initializePlugin(new DisableInsertPlugin()));
-        addPlugin(initializePlugin(new DisableUpdatePlugin()));
+        addPlugin(initializePlugin(new DisableDeletePlugin(ENABLE_READ_ONLY)));
+        addPlugin(initializePlugin(new DisableInsertPlugin(ENABLE_READ_ONLY)));
+        addPlugin(initializePlugin(new DisableUpdatePlugin(ENABLE_READ_ONLY)));
 
         return true;
     }

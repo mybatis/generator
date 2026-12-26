@@ -15,10 +15,7 @@
  */
 package org.mybatis.generator.plugins.dsql;
 
-import java.util.List;
-
 import org.mybatis.generator.api.IntrospectedTable;
-import org.mybatis.generator.api.PluginAdapter;
 import org.mybatis.generator.api.dom.java.Interface;
 import org.mybatis.generator.api.dom.java.Method;
 import org.mybatis.generator.api.dom.kotlin.KotlinFile;
@@ -29,34 +26,37 @@ import org.mybatis.generator.api.dom.kotlin.KotlinFunction;
  *
  * @author Jeff Butler
  */
-public class DisableDeletePlugin extends PluginAdapter {
+public class DisableDeletePlugin extends AbstractDisablePlugin {
 
-    @Override
-    public boolean validate(List<String> warnings) {
-        return true;
+    public DisableDeletePlugin() {
+        this("enableDisableDelete"); //$NON-NLS-1$
+    }
+
+    DisableDeletePlugin(String enabledProperty) {
+        super(enabledProperty);
     }
 
     @Override
     public boolean clientDeleteByPrimaryKeyMethodGenerated(Method method, Interface interfaze,
             IntrospectedTable introspectedTable) {
-        return false;
+        return shouldGenerateMethod(introspectedTable);
     }
 
     @Override
     public boolean clientDeleteByPrimaryKeyMethodGenerated(KotlinFunction kotlinFunction, KotlinFile kotlinFile,
             IntrospectedTable introspectedTable) {
-        return false;
+        return shouldGenerateMethod(introspectedTable);
     }
 
     @Override
     public boolean clientGeneralDeleteMethodGenerated(Method method, Interface interfaze,
             IntrospectedTable introspectedTable) {
-        return false;
+        return shouldGenerateMethod(introspectedTable);
     }
 
     @Override
     public boolean clientGeneralDeleteMethodGenerated(KotlinFunction kotlinFunction, KotlinFile kotlinFile,
             IntrospectedTable introspectedTable) {
-        return false;
+        return shouldGenerateMethod(introspectedTable);
     }
 }

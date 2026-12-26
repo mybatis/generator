@@ -228,5 +228,22 @@ the following new plugins for general use with this runtime:</p>
   and update methods</li>
 </ul>
 
+<p>By default, each of these plugins applies to every table in the context. To generate write methods
+for just one table, override the plugin setting on that table.</p>
+<pre>
+&lt;plugin type="org.mybatis.generator.plugins.dsql.ReadOnlyPlugin"/&gt;
+...
+&lt;table tableName="AuditLog"/&gt;
+&lt;table tableName="Orders"&gt;
+    &lt;property name="enableReadOnly" value="false"/&gt;
+&lt;/table&gt;
+</pre>
+<p>The mapper for <code>AuditLog</code> is read-only. The mapper for <code>Orders</code> also has
+insert, update and delete methods. To make only selected tables read-only, set <code>enableReadOnly</code>
+to <code>false</code> on the plugin and to <code>true</code> on those tables.</p>
+<p>The corresponding properties for <code>DisableDeletePlugin</code>, <code>DisableInsertPlugin</code>
+and <code>DisableUpdatePlugin</code> are <code>enableDisableDelete</code>, <code>enableDisableInsert</code>
+and <code>enableDisableUpdate</code>. A table setting takes precedence over the plugin setting.</p>
+
 </body>
 </html>

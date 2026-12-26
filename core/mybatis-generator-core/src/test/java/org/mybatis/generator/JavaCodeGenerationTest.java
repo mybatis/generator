@@ -15,6 +15,7 @@
  */
 package org.mybatis.generator;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.fail;
 
 import com.github.javaparser.JavaParser;
@@ -24,18 +25,35 @@ import com.github.javaparser.ParserConfiguration;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.mybatis.generator.api.GeneratedJavaFile;
 import org.mybatis.generator.api.MyBatisGenerator;
-import org.mybatis.generator.api.dom.DefaultJavaFormatter;
 import org.mybatis.generator.api.Indenter;
+import org.mybatis.generator.api.dom.DefaultJavaFormatter;
+import org.mybatis.generator.api.dom.java.Interface;
+import org.mybatis.generator.api.dom.java.Method;
 import org.mybatis.generator.config.Configuration;
 import org.mybatis.generator.config.xml.ConfigurationParser;
 import org.mybatis.generator.internal.DefaultShellCallback;
 
 class JavaCodeGenerationTest {
+
+    @Test
+    void testReadOnlyTableOverride() throws Exception {
+        var mappers = generateJavaFilesMybatisDsql().stream()
+                .filter(file -> file.getTargetPackage().equals("mbg.test.mb3.generated.dsql.readonly.mapper"))
+                .filter(file -> file.getCompilationUnit() instanceof Interface)
+                .map(file -> (Interface) file.getCompilationUnit())
+                .collect(Collectors.toMap(mapper -> mapper.getType().getShortName(),
+                        mapper -> mapper.getMethods().stream().map(Method::getName).toList()));
+
+        assertThat(mappers.get("PkfieldsMapper")).contains("select").doesNotContain("delete", "insert", "update");
+        assertThat(mappers.get("AwfulTableMapper")).contains("select", "delete", "insert", "update");
+    }
 
     @ParameterizedTest
     @MethodSource("javaFileGenerator")

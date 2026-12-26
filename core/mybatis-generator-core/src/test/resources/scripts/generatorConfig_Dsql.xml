@@ -211,6 +211,7 @@
       <columnOverride column="stringBoolean" javaType="boolean" typeHandler="mbg.test.mb3.common.StringBooleanTypeHandler"/>
     </table>
     <table tableName="awful table" alias="A">
+      <property name="enableReadOnly" value="false"/>
       <generatedKey column="CuStOmEr iD" sqlStatement="JDBC" />
       <columnOverride column="first name" property="firstFirstName" />
       <columnOverride column="first_name" property="secondFirstName" />

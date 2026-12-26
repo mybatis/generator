@@ -15,10 +15,7 @@
  */
 package org.mybatis.generator.plugins.dsql;
 
-import java.util.List;
-
 import org.mybatis.generator.api.IntrospectedTable;
-import org.mybatis.generator.api.PluginAdapter;
 import org.mybatis.generator.api.dom.java.Interface;
 import org.mybatis.generator.api.dom.java.Method;
 import org.mybatis.generator.api.dom.kotlin.KotlinFile;
@@ -29,76 +26,79 @@ import org.mybatis.generator.api.dom.kotlin.KotlinFunction;
  *
  * @author Jeff Butler
  */
-public class DisableInsertPlugin extends PluginAdapter {
+public class DisableInsertPlugin extends AbstractDisablePlugin {
 
-    @Override
-    public boolean validate(List<String> warnings) {
-        return true;
+    public DisableInsertPlugin() {
+        this("enableDisableInsert"); //$NON-NLS-1$
+    }
+
+    DisableInsertPlugin(String enabledProperty) {
+        super(enabledProperty);
     }
 
     @Override
     public boolean clientBasicInsertMethodGenerated(Method method, Interface interfaze,
             IntrospectedTable introspectedTable) {
-        return false;
+        return shouldGenerateMethod(introspectedTable);
     }
 
     @Override
     public boolean clientBasicInsertMethodGenerated(KotlinFunction kotlinFunction, KotlinFile kotlinFile,
             IntrospectedTable introspectedTable) {
-        return false;
+        return shouldGenerateMethod(introspectedTable);
     }
 
     @Override
     public boolean clientBasicInsertMultipleMethodGenerated(Method method, Interface interfaze,
             IntrospectedTable introspectedTable) {
-        return false;
+        return shouldGenerateMethod(introspectedTable);
     }
 
     @Override
     public boolean clientBasicInsertMultipleMethodGenerated(KotlinFunction kotlinFunction, KotlinFile kotlinFile,
             IntrospectedTable introspectedTable) {
-        return false;
+        return shouldGenerateMethod(introspectedTable);
     }
 
     @Override
     public boolean clientInsertMethodGenerated(Method method, Interface interfaze,
             IntrospectedTable introspectedTable) {
-        return false;
+        return shouldGenerateMethod(introspectedTable);
     }
 
     @Override
     public boolean clientInsertMethodGenerated(KotlinFunction kotlinFunction, KotlinFile kotlinFile,
             IntrospectedTable introspectedTable) {
-        return false;
+        return shouldGenerateMethod(introspectedTable);
     }
 
     @Override
     public boolean clientInsertMultipleMethodGenerated(Method method, Interface interfaze,
             IntrospectedTable introspectedTable) {
-        return false;
+        return shouldGenerateMethod(introspectedTable);
     }
 
     @Override
     public boolean clientInsertMultipleMethodGenerated(KotlinFunction kotlinFunction, KotlinFile kotlinFile,
             IntrospectedTable introspectedTable) {
-        return false;
+        return shouldGenerateMethod(introspectedTable);
     }
 
     @Override
     public boolean clientInsertSelectiveMethodGenerated(Method method, Interface interfaze,
             IntrospectedTable introspectedTable) {
-        return false;
+        return shouldGenerateMethod(introspectedTable);
     }
 
     @Override
     public boolean clientInsertSelectiveMethodGenerated(KotlinFunction kotlinFunction, KotlinFile kotlinFile,
             IntrospectedTable introspectedTable) {
-        return false;
+        return shouldGenerateMethod(introspectedTable);
     }
 
     @Override
     public boolean clientInsertMultipleVarargMethodGenerated(KotlinFunction kotlinFunction, KotlinFile kotlinFile,
             IntrospectedTable introspectedTable) {
-        return false;
+        return shouldGenerateMethod(introspectedTable);
     }
 }

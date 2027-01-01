@@ -18,6 +18,7 @@ package org.mybatis.generator.internal.util;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 import java.util.function.Consumer;
 import java.util.function.Function;
@@ -173,7 +174,7 @@ public class StringUtility {
             return in
                     .replaceAll("(?<=[A-Z])([A-Z])(?=[a-z])", "_$1") //$NON-NLS-1$ //$NON-NLS-2$
                     .replaceAll("([a-z])([A-Z])", "$1_$2") //$NON-NLS-1$ //$NON-NLS-2$
-                    .toUpperCase();
+                    .toUpperCase(Locale.US);
         } else {
             // if all upper case, then return the string as is
             return in;

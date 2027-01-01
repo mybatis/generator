@@ -31,6 +31,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.TreeMap;
 import java.util.regex.Matcher;
@@ -326,13 +327,13 @@ public class DatabaseIntrospector {
             localSchema = tc.getSchema();
             localTableName = tc.getTableName();
         } else if (databaseMetaData.storesLowerCaseIdentifiers()) {
-            localCatalog = tc.getCatalog() == null ? null : tc.getCatalog().toLowerCase();
-            localSchema = tc.getSchema() == null ? null : tc.getSchema().toLowerCase();
-            localTableName = tc.getTableName().toLowerCase();
+            localCatalog = tc.getCatalog() == null ? null : tc.getCatalog().toLowerCase(Locale.US);
+            localSchema = tc.getSchema() == null ? null : tc.getSchema().toLowerCase(Locale.US);
+            localTableName = tc.getTableName().toLowerCase(Locale.US);
         } else if (databaseMetaData.storesUpperCaseIdentifiers()) {
-            localCatalog = tc.getCatalog() == null ? null : tc.getCatalog().toUpperCase();
-            localSchema = tc.getSchema() == null ? null : tc.getSchema().toUpperCase();
-            localTableName = tc.getTableName().toUpperCase();
+            localCatalog = tc.getCatalog() == null ? null : tc.getCatalog().toUpperCase(Locale.US);
+            localSchema = tc.getSchema() == null ? null : tc.getSchema().toUpperCase(Locale.US);
+            localTableName = tc.getTableName().toUpperCase(Locale.US);
         } else {
             localCatalog = tc.getCatalog();
             localSchema = tc.getSchema();
